@@ -1,6 +1,6 @@
 # S-SURE: Recovering Multiple Forgotten Samples from Noisy Machine Unlearning
 
-[![Project page](https://img.shields.io/badge/project-page-0b5b55)](https://trunkg0d.github.io/S-SURE/)
+[![Project page](https://img.shields.io/badge/project-page-0b5b55)](https://trunkg0d.github.io/Hoang-Trung-Le-Pham/writing/s-sure/)
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027-8b1e3f)](https://aaai.org/)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC_BY--NC_4.0-lightgrey)](LICENSE)
 
@@ -8,7 +8,7 @@ This package contains the training, unlearning-signal collection, S-SURE attack,
 feature-inversion, evaluation, and semantic-leakage code used in the paper. Datasets, checkpoints, and generated experiment
 artifacts are intentionally excluded.
 
-- **Project page:** https://trunkg0d.github.io/S-SURE/
+- **Project page:** https://trunkg0d.github.io/Hoang-Trung-Le-Pham/writing/s-sure/
 - **Paper:** Accepted at AAAI 2027; arXiv link will be added after announcement.
 
 ## Environment
