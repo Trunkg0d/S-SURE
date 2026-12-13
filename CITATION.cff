@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use S-SURE, please cite the AAAI 2027 paper."
+title: "S-SURE: Recovering Multiple Forgotten Samples from Noisy Machine Unlearning"
+type: software
+authors:
+  - family-names: "Le-Pham"
+    given-names: "Hoang-Trung"
+  - family-names: "Le"
+    given-names: "Kim-Hung"
+repository-code: "https://github.com/Trunkg0d/S-SURE"
+url: "https://trunkg0d.github.io/S-SURE/"
+license: "CC-BY-NC-4.0"
+preferred-citation:
+  type: conference-paper
+  title: "S-SURE: Recovering Multiple Forgotten Samples from Noisy Machine Unlearning"
+  authors:
+    - family-names: "Le-Pham"
+      given-names: "Hoang-Trung"
+    - family-names: "Le"
+      given-names: "Kim-Hung"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027

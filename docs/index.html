@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S-SURE recovers individual forgotten samples from noisy, batched machine-unlearning signals using regularized independent component analysis.">
+  <meta property="og:title" content="S-SURE | Machine Unlearning Inversion">
+  <meta property="og:description" content="Recovering multiple forgotten samples from noisy machine unlearning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://trunkg0d.github.io/S-SURE/">
+  <meta property="og:image" content="https://trunkg0d.github.io/S-SURE/assets/method.png">
+  <meta name="theme-color" content="#0b3b38">
+  <title>S-SURE | Recovering Multiple Forgotten Samples</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="S-SURE home"><span>S</span>-SURE</a>
+      <nav aria-label="Primary navigation">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#code">Code</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="nav-code" href="https://github.com/Trunkg0d/S-SURE">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+      <div class="hero-inner">
+        <div class="eyebrow"><span>AAAI 2027</span><span>Machine Unlearning</span><span>Privacy</span></div>
+        <h1>Recovering Multiple Forgotten Samples from <em>Noisy</em> Machine Unlearning</h1>
+        <p class="lead">S-SURE treats batched unlearning inversion as noisy source separation, recovering per-sample features from an aggregate signal before reconstructing the forgotten inputs.</p>
+        <p class="authors">Hoang-Trung Le-Pham <span>·</span> Kim-Hung Le</p>
+        <p class="affiliation">University of Information Technology · Vietnam National University, Ho Chi Minh City</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Trunkg0d/S-SURE">View code</a>
+          <a class="button button-secondary" href="#overview">Explore the paper</a>
+        </div>
+        <div class="hero-stats" aria-label="Key results">
+          <div><strong>32</strong><span>samples per deletion batch</span></div>
+          <div><strong>6.72 dB</strong><span>largest observed regularization gain</span></div>
+          <div><strong>4</strong><span>evaluated architectures</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section overview" id="overview">
+      <div class="section-heading">
+        <p class="kicker">The problem</p>
+        <h2>Deletion happens in batches. Leakage does too.</h2>
+      </div>
+      <div class="overview-grid">
+        <div class="prose-card">
+          <p>Machine-unlearning systems may expose a checkpoint update or an aggregate gradient-derived signal after processing a deletion request. When several records are deleted together, their contributions are mixed, and approximation error or representation drift adds noise.</p>
+          <p>S-SURE models this observation as a noisy linear mixture. Independent component analysis separates source-wise feature contributions, while Frobenius regularization on the effective unmixing operator empirically stabilizes recovery.</p>
+        </div>
+        <div class="regime-grid">
+          <article class="regime-card">
+            <div class="regime-index">01</div>
+            <h3>Approximate checkpoint</h3>
+            <p>The attacker observes the original and approximately unlearned checkpoints. This is the primary evaluated setting.</p>
+          </article>
+          <article class="regime-card">
+            <div class="regime-index">02</div>
+            <h3>Exact oracle</h3>
+            <p>A stronger diagnostic setting additionally exposes a one-time aggregate gradient-derived signal over the hidden forget batch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="section-heading narrow">
+        <p class="kicker">Method</p>
+        <h2>Separate first, reconstruct second.</h2>
+        <p>S-SURE turns a single aggregate observation into an unordered set of per-sample feature estimates, then maps hidden features back to image space.</p>
+      </div>
+      <figure class="figure-card wide-figure">
+        <img src="assets/method.png" alt="Overview of S-SURE, from the unlearning signal through whitening and regularized ICA to feature inversion." loading="lazy">
+        <figcaption>S-SURE centers and whitens the attacked-layer signal, learns a regularized ICA unmixing operator, and reconstructs the separated sources.</figcaption>
+      </figure>
+      <div class="steps" aria-label="S-SURE method steps">
+        <article><span>1</span><h3>Observe</h3><p>Extract the attacked-layer signal from the available unlearning interface.</p></article>
+        <article><span>2</span><h3>Separate</h3><p>Whiten the mixture and optimize the Frobenius-regularized ICA objective.</p></article>
+        <article><span>3</span><h3>Invert</h3><p>Use the separated feature estimates to recover inputs or evaluate feature leakage directly.</p></article>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="section-heading">
+        <p class="kicker">Evaluation</p>
+        <h2>Recovery across models, datasets, and batch sizes.</h2>
+      </div>
+      <div class="benchmark-strip" aria-label="Evaluation coverage">
+        <div><span>Datasets</span><strong>CIFAR10 · CIFAR100 · STL10 · LFW</strong></div>
+        <div><span>Architectures</span><strong>FC · ConvNet · ResNet18 · ViT-B/16</strong></div>
+        <div><span>Deletion batches</span><strong>n = 8 · 16 · 32</strong></div>
+      </div>
+      <div class="result-grid">
+        <article class="metric-card accent-card">
+          <p class="metric-label">Approximate checkpoint</p>
+          <strong>75.3%</strong>
+          <p>average relative PSNR improvement over the strongest baseline for FC, with 23.5% for ConvNet and 10.0% for ResNet18.</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Exact oracle</p>
+          <strong>77.6%</strong>
+          <p>average relative PSNR improvement for FC, with 33.3% for ConvNet and 14.7% for ResNet18.</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Regularization</p>
+          <strong>+6.72 dB</strong>
+          <p>largest absolute PSNR gain observed from Frobenius regularization in the evaluated configurations.</p>
+        </article>
+      </div>
+      <div class="visual-grid">
+        <figure class="figure-card">
+          <img src="assets/psnr.png" alt="Line charts comparing PSNR under different regularizers for FC and ConvNet models." loading="lazy">
+          <figcaption>Regularization comparison under approximate unlearning.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="assets/reconstructions.png" alt="Ground-truth STL10 images and reconstructions from several inversion methods, including S-SURE." loading="lazy">
+          <figcaption>Representative recovery for a deletion batch of eight STL10 samples.</figcaption>
+        </figure>
+      </div>
+      <aside class="scope-note">
+        <h3>What the results support</h3>
+        <p>S-SURE demonstrates source-wise recovery and record linkability from batched unlearning signals. Pixel fidelity remains limited for deeper ConvNet, ResNet18, and ViT-B/16 settings, and the method assumes white-box access to the relevant interface.</p>
+      </aside>
+    </section>
+
+    <section class="section code-section" id="code">
+      <div class="section-heading narrow">
+        <p class="kicker">Reproducibility</p>
+        <h2>Run the complete experimental pipeline.</h2>
+        <p>The repository includes training, unlearning-signal collection, source separation, feature inversion, and semantic-leakage evaluation.</p>
+      </div>
+      <div class="code-layout">
+        <div class="code-block" role="region" aria-label="Installation commands">
+          <div class="code-title"><span></span><span></span><span></span><p>terminal</p></div>
+          <pre><code>git clone https://github.com/Trunkg0d/S-SURE.git
+cd S-SURE
+python3.10 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Inspect every required experiment argument
+python train.py --help
+python collect_unlearning_grads.py --help
+python unlearning_attack.py --help</code></pre>
+        </div>
+        <div class="code-points">
+          <article><h3>Explicit configuration</h3><p>Experiment-affecting hyperparameters are supplied on the command line rather than hidden in presets.</p></article>
+          <article><h3>Separated evaluation data</h3><p>Released signal artifacts exclude raw inputs and labels. Ground truth is stored only in evaluator sidecars.</p></article>
+          <article><h3>Offline logging</h3><p>Use <code>--dry_run</code> to keep Weights &amp; Biases logging offline.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="citation-copy">
+        <p class="kicker">Citation</p>
+        <h2>Use S-SURE in your research.</h2>
+        <p>If this work is useful, please cite the AAAI 2027 paper.</p>
+      </div>
+      <div class="citation-box">
+        <button id="copy-citation" type="button">Copy BibTeX</button>
+        <pre id="bibtex"><code>@inproceedings{lepham2027ssure,
+  title     = {S-SURE: Recovering Multiple Forgotten Samples
+               from Noisy Machine Unlearning},
+  author    = {Le-Pham, Hoang-Trung and Le, Kim-Hung},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>S-SURE</strong> · AAAI 2027</p>
+    <p>Research code is released for reproducibility and privacy research. See the repository license for reuse terms.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
